@@ -1,0 +1,118 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birthdays Wish My Heart</title>
+
+<style>
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg,#ffd1dc,#d9b8ff);
+  overflow: hidden;
+}
+
+.card {
+  width: 90%;
+  max-width: 420px;
+  padding: 30px 20px;
+  background: white;
+  border-radius: 25px;
+  box-shadow: 0 10px 35px #0002;
+}
+
+h1 { color: #e84393; }
+
+p {
+  color: #75445f;
+  line-height: 1.7;
+}
+
+button {
+  border: none;
+  background: #e84393;
+  color: white;
+  padding: 14px 24px;
+  border-radius: 30px;
+  font-size: 17px;
+}
+
+#surprise { display: none; }
+
+.heart {
+  font-size: 45px;
+  animation: beat 1s infinite alternate;
+}
+
+@keyframes beat {
+  to { transform: scale(1.2); }
+}
+
+.balloon {
+  position: fixed;
+  bottom: -80px;
+  font-size: 35px;
+  animation: float 7s linear infinite;
+}
+
+@keyframes float {
+  to { transform: translateY(-120vh); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div id="welcome">
+  <div class="heart">💖</div>
+  <h1>Birthdays Wish My Heart</h1>
+  <h2>Dear Shahnila 🌹</h2>
+  <p>A special surprise is waiting for you!</p>
+  <p>Apke liye ek khaas surprise hai ❤️</p>
+  <button onclick="openSurprise()">
+    Open Your Surprise 💌
+  </button>
+</div>
+
+<div id="surprise">
+  <div class="heart">❤️</div>
+  <h1>Happy Birthday!</h1>
+  <h2>Dear Shahnila 🎂</h2>
+  <p>May Allah bless you with endless happiness.</p>
+  <p>اللہ آپ کی زندگی خوشیوں سے بھر دے۔</p>
+  <p>May all your dreams come true! 🌹</p>
+  <h1>🎂 🎁 🌹</h1>
+  <p>You are special! 💕</p>
+</div>
+
+</div>
+
+<script>
+function openSurprise() {
+  document.getElementById("welcome").style.display = "none";
+  document.getElementById("surprise").style.display = "block";
+
+  for(let i=0; i<20; i++) {
+    let b = document.createElement("div");
+    b.className = "balloon";
+    b.innerHTML = "🎈";
+    b.style.left = Math.random()*100 + "vw";
+    b.style.animationDelay = Math.random()*5 + "s";
+    document.body.appendChild(b);
+  }
+}
+</script>
+
+</body>
+</html>
