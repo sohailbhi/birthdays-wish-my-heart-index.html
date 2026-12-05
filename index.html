@@ -1,118 +1,166 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Birthdays Wish My Heart</title>
-
+<meta name="theme-color" content="#ed477c">
+<title>Happy Birthday, Shahnila</title>
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  text-align: center;
-  font-family: Arial, sans-serif;
-  background: linear-gradient(135deg,#ffd1dc,#d9b8ff);
-  overflow: hidden;
-}
-
-.card {
-  width: 90%;
-  max-width: 420px;
-  padding: 30px 20px;
-  background: white;
-  border-radius: 25px;
-  box-shadow: 0 10px 35px #0002;
-}
-
-h1 { color: #e84393; }
-
-p {
-  color: #75445f;
-  line-height: 1.7;
-}
-
-button {
-  border: none;
-  background: #e84393;
-  color: white;
-  padding: 14px 24px;
-  border-radius: 30px;
-  font-size: 17px;
-}
-
-#surprise { display: none; }
-
-.heart {
-  font-size: 45px;
-  animation: beat 1s infinite alternate;
-}
-
-@keyframes beat {
-  to { transform: scale(1.2); }
-}
-
-.balloon {
-  position: fixed;
-  bottom: -80px;
-  font-size: 35px;
-  animation: float 7s linear infinite;
-}
-
-@keyframes float {
-  to { transform: translateY(-120vh); }
-}
+:root{--pink:#ed477c;--deep:#9d285e;--lav:#b69bff;--cream:#fff9fc}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;font-family:Georgia,"Times New Roman",serif;color:#6f3152;background:linear-gradient(135deg,#ffd5e4,#e7d8ff,#ffe6ef);overflow-x:hidden}
+button{font:inherit;cursor:pointer}
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.float{position:absolute;bottom:-90px;animation:rise linear infinite;opacity:.85}
+@keyframes rise{to{transform:translateY(-120vh) rotate(18deg);opacity:0}}
+.spark{position:fixed;pointer-events:none;z-index:1;color:#fff;font-size:16px;animation:twinkle 2.5s ease-in-out infinite alternate}
+@keyframes twinkle{to{opacity:.25;transform:scale(.65)}}
+main{position:relative;z-index:2;width:min(92%,760px);margin:0 auto;padding:32px 0 70px}
+.panel{background:#ffffffed;border:1px solid #fff;border-radius:28px;padding:clamp(22px,5vw,42px);margin:18px 0;box-shadow:0 18px 55px #8c3c6b20;text-align:center;backdrop-filter:blur(8px)}
+.hero{min-height:82vh;display:flex;flex-direction:column;justify-content:center;align-items:center}
+h1{color:var(--pink);font-size:clamp(2rem,7vw,3.5rem);margin:12px 0}
+h2{color:var(--deep);margin:10px 0}
+p{line-height:1.8;font-size:1.06rem}
+.big-heart{font-size:64px;animation:beat 1s infinite alternate}
+@keyframes beat{to{transform:scale(1.18)}}
+.btn{border:0;border-radius:999px;padding:13px 23px;background:linear-gradient(120deg,#ed477c,#b34ee0);color:white;font-weight:bold;box-shadow:0 8px 20px #d94d8c40;margin:7px;transition:.25s}
+.btn:hover{transform:translateY(-3px) scale(1.03)}
+.btn.soft{background:#fff0f6;color:var(--deep);border:1px solid #f7c6da;box-shadow:none}
+.hidden{display:none!important}
+.choice{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.gift{border:1px solid #f7c6da;background:#fff5fa;border-radius:18px;padding:16px 8px;min-height:125px;color:var(--deep);transition:.25s}
+.gift span{display:block;font-size:42px;margin-bottom:8px}
+.gift:hover{transform:translateY(-5px) rotate(-2deg);box-shadow:0 10px 25px #d94d8c22}
+.reveal{min-height:32px;font-size:1.02rem;color:#9d285e;font-weight:bold}
+.memories{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:20px}
+.memory{border-radius:18px;padding:20px 10px;background:linear-gradient(145deg,#fff0f6,#f1eaff);border:1px solid #f7d5e5}
+.memory b{display:block;font-size:28px;margin-bottom:8px}
+.letter{background:#fffafc;border:1px dashed #e9a7c4;border-radius:18px;padding:22px;text-align:left;line-height:1.9;white-space:pre-line}
+.scratch-wrap{max-width:440px;margin:20px auto}
+.scratch{border-radius:18px;min-height:125px;background:linear-gradient(135deg,#e7c4ff,#ffc6dc);display:grid;place-items:center;padding:18px;cursor:pointer;border:2px dashed #fff;box-shadow:inset 0 0 0 5px #ffffff50}
+.scratch.done{background:#fff4f9;border:1px solid #f2bfd5}
+.scratch strong{font-size:1.1rem;color:#9d285e}
+footer{text-align:center;padding:18px;color:#874b6b}
+@media(max-width:520px){.gifts,.memories{grid-template-columns:1fr}.gift{min-height:95px}.hero{min-height:75vh}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important}}
 </style>
 </head>
-
 <body>
+<div id="sky" aria-hidden="true"></div>
+<main>
+<section class="panel hero" id="welcome">
+  <div class="big-heart">💖</div>
+  <p>A little surprise made especially for</p>
+  <h1>Dear Shahnila 🌹</h1>
+  <p>A special birthday surprise is waiting for you!<br>Apke liye ek khaas surprise hai ❤️</p>
+  <h2>Would you like to open it?</h2>
+  <div class="choice">
+    <button class="btn" onclick="startSurprise()">YES! Open it 💌</button>
+    <button class="btn soft" onclick="playfulNo()">Not yet 🙈</button>
+  </div>
+  <p class="reveal" id="noMsg" aria-live="polite"></p>
+</section>
 
-<div class="card">
+<section class="panel hidden" id="gifts">
+  <h1>Three Little Gifts 🎁</h1>
+  <p>Tap each gift to reveal a little birthday wish.</p>
+  <div class="gifts">
+    <button class="gift" onclick="revealGift(0)"><span>🎁</span>Gift One</button>
+    <button class="gift" onclick="revealGift(1)"><span>🎀</span>Gift Two</button>
+    <button class="gift" onclick="revealGift(2)"><span>💝</span>Gift Three</button>
+  </div>
+  <p class="reveal" id="giftMsg" aria-live="polite">Your surprises are waiting…</p>
+  <button class="btn" onclick="showSection('memories')">Next surprise ✨</button>
+</section>
 
-<div id="welcome">
-  <div class="heart">💖</div>
-  <h1>Birthdays Wish My Heart</h1>
-  <h2>Dear Shahnila 🌹</h2>
-  <p>A special surprise is waiting for you!</p>
-  <p>Apke liye ek khaas surprise hai ❤️</p>
-  <button onclick="openSurprise()">
-    Open Your Surprise 💌
-  </button>
-</div>
+<section class="panel hidden" id="memories">
+  <h1>Little Moments, Big Smiles 🌸</h1>
+  <p>May your days always be filled with moments worth remembering.</p>
+  <div class="memories">
+    <div class="memory"><b>🌷</b><strong>Happiness</strong><p>May joy find you every day.</p></div>
+    <div class="memory"><b>⭐</b><strong>Dreams</strong><p>May your hopes keep shining.</p></div>
+    <div class="memory"><b>🦋</b><strong>New Beginnings</strong><p>May this year bring lovely opportunities.</p></div>
+  </div>
+  <button class="btn" onclick="showSection('letter')">Read your birthday letter 💌</button>
+</section>
 
-<div id="surprise">
-  <div class="heart">❤️</div>
+<section class="panel hidden" id="letter">
+  <h1>A Birthday Letter 💌</h1>
+  <div class="letter">Dear Shahnila,
+
+Wishing you a very Happy Birthday! May Allah bless you with endless happiness, good health, peace, and success.
+
+اللہ آپ کی زندگی خوشیوں سے بھر دے۔
+
+May all your dreams come true, and may every new day bring you a reason to smile.
+
+You are special! 💕
+
+With best wishes,
+🌹</div>
+  <button class="btn" onclick="showSection('scratch')">One last surprise 🎀</button>
+</section>
+
+<section class="panel hidden" id="scratch">
+  <h1>Final Birthday Surprise 🎂</h1>
+  <p>Tap the card to reveal your final wish.</p>
+  <div class="scratch-wrap">
+    <div class="scratch" id="scratchCard" role="button" tabindex="0" onclick="revealFinal()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();revealFinal()}">
+      <strong id="scratchText">✨ TAP TO REVEAL ✨</strong>
+    </div>
+  </div>
+  <p class="reveal" id="finalMsg" aria-live="polite"></p>
+  <div class="big-heart">❤️</div>
   <h1>Happy Birthday!</h1>
   <h2>Dear Shahnila 🎂</h2>
-  <p>May Allah bless you with endless happiness.</p>
-  <p>اللہ آپ کی زندگی خوشیوں سے بھر دے۔</p>
-  <p>May all your dreams come true! 🌹</p>
+  <p>May Allah bless you with endless happiness.<br>اللہ آپ کی زندگی خوشیوں سے بھر دے۔<br>May all your dreams come true! 🌹</p>
   <h1>🎂 🎁 🌹</h1>
   <p>You are special! 💕</p>
-</div>
-
-</div>
-
+  <button class="btn soft" onclick="window.scrollTo({top:0,behavior:'smooth'})">Back to top ↑</button>
+</section>
+<footer>Made with warm birthday wishes 💗</footer>
+</main>
 <script>
-function openSurprise() {
-  document.getElementById("welcome").style.display = "none";
-  document.getElementById("surprise").style.display = "block";
-
-  for(let i=0; i<20; i++) {
-    let b = document.createElement("div");
-    b.className = "balloon";
-    b.innerHTML = "🎈";
-    b.style.left = Math.random()*100 + "vw";
-    b.style.animationDelay = Math.random()*5 + "s";
-    document.body.appendChild(b);
-  }
+const sky=document.getElementById('sky');
+const floaters=['🎈','💗','✨','🌸'];
+for(let i=0;i<24;i++){
+  const el=document.createElement('span');el.className='float';
+  el.textContent=floaters[i%floaters.length];
+  el.style.left=(Math.random()*100)+'vw';
+  el.style.animationDuration=(7+Math.random()*9)+'s';
+  el.style.animationDelay=(-Math.random()*14)+'s';
+  el.style.fontSize=(20+Math.random()*20)+'px';
+  sky.appendChild(el);
+}
+for(let i=0;i<14;i++){
+  const s=document.createElement('span');s.className='spark';s.textContent='✦';
+  s.style.left=(Math.random()*100)+'vw';s.style.top=(Math.random()*100)+'vh';
+  s.style.animationDelay=(Math.random()*3)+'s';document.body.appendChild(s);
+}
+function startSurprise(){
+ document.getElementById('welcome').classList.add('hidden');
+ showSection('gifts');
+}
+function playfulNo(){document.getElementById('noMsg').textContent='No worries! Your surprise will be right here whenever you are ready 💗';}
+function showSection(id){
+ ['gifts','memories','letter','scratch'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+ const el=document.getElementById(id);el.classList.remove('hidden');
+ el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+const wishes=[
+ 'May your life always bloom with happiness. 🌷',
+ 'May Allah bless you with peace, health, and success. 🤲',
+ 'May your dreams come true, one beautiful step at a time. ⭐'
+];
+function revealGift(i){document.getElementById('giftMsg').textContent=wishes[i];}
+function revealFinal(){
+ const card=document.getElementById('scratchCard');
+ card.classList.add('done');
+ document.getElementById('scratchText').textContent='🎉 Happy Birthday, Shahnila! 🎉';
+ document.getElementById('finalMsg').textContent='May this year be your happiest one yet! 💖';
 }
 </script>
-
 </body>
 </html>
